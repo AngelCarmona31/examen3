@@ -8,6 +8,7 @@ export class CategoryController{
             const categories = await Category.findAll();
             return res.status(200).json(categories);
         } catch (error) {
+            console.log('internal server error' + error);
             next(error);
         }
     }

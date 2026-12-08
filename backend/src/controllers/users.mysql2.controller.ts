@@ -80,7 +80,8 @@ export class UserController {
         return res.json({ message: "user updated" });
       }
       res.status(404).json({ message: "user not found" });
-    } catch (err) {
+    } catch (error) {
+      console.log('internal server error' + error);
       //TODO: implement global error handler
       res.status(500).json({ message: "internal server error" });
     }
@@ -99,7 +100,8 @@ export class UserController {
       ]);
       await pool.execute("delete from users where id = ?", [id]);
       res.json({ message: `user with id ${id} deleted` });
-    } catch (err) {
+    } catch (error) {
+      console.log('internal server error' + error);
       //TODO: implement global error handler
       res.status(500).json({ message: "internal server error" });
     }

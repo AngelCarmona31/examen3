@@ -18,7 +18,7 @@ export class UserController {
       const users = await User.findAll();
       res.json(users.map(u => UserResponseDTO.create(u)));
     } catch (error) {
-      console.log(error);
+      console.log('internal server error' + error);
       res.status(500).json({ message: "internal server error" });
     }
   }
@@ -35,6 +35,7 @@ export class UserController {
       res.json(dto);
       //data transfer object 
     } catch (error) {
+      console.log('internal server error' + error);
       res.status(500).json({ message: "internal server error" });
     }
   }
@@ -45,8 +46,8 @@ export class UserController {
       const user = await User.create({ ...data, password: await hashPassword(password) });
       res.status(201).json({ message: 'user created', user: userWithoutCredentials(user) });
     } catch (error) {
+        console.log('internal server error' + error);
         // TODO: global error handler
-        console.log(error)
         res.status(500).json({message: 'internal server error'});
     }
   }
@@ -63,6 +64,7 @@ export class UserController {
       await user.save();
       res.json({message:'user deleted'});
     } catch (error) {
+      console.log('internal server error' + error);
       res.status(500).json({ message: "internal server error" });
     }
   }
@@ -95,6 +97,7 @@ export class UserController {
       res.json({ message: 'user updated', user: userWithoutCredentials(user) });
     
     } catch (error) {
+      console.log('internal server error' + error);
       res.status(500).json({ message: "internal server error" });
     }
   }

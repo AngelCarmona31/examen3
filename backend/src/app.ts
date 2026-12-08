@@ -13,7 +13,7 @@ async function main() {
     const server = new Server({ port, routes: AppRoutes.router, origin });
     server.start();
   } catch (error) {
-    console.log(error);
+    console.log('internal server error' + error);
     process.exit(1);
   }
 }

@@ -1,7 +1,5 @@
-import { api } from '../../../conf/Api'
-import type { ProductsResponse } from '../types'
-
-
+import { api } from '../../../conf/Api';
+import type { ProductsResponse } from '../types';
 
 export const getProducts = async (page: number, limit: number): Promise<ProductsResponse | null> => {
   try{
@@ -11,7 +9,7 @@ export const getProducts = async (page: number, limit: number): Promise<Products
     }
     return null;
   } catch (error) {
-    console.log(error);
+    console.log('internal server error' + error);
     return null;
   }
 };

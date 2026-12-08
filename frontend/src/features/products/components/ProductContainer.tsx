@@ -1,5 +1,5 @@
-import { ProductCard } from './ProductCard'
-import type { Product } from '../types'
+import { ProductCard } from './ProductCard';
+import type { Product } from '../types';
 
 export function ProductContainer({ products }: { products: Product[] }) {
   return (
@@ -15,5 +15,5 @@ export function ProductContainer({ products }: { products: Product[] }) {
         </li>
       ))}
     </ul>
-  )
+  );
 }

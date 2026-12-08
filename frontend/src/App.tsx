@@ -1,85 +1,87 @@
-import { useEffect, useState } from 'react'
-import { Spinner } from './components/atoms/Spinner'
-import { Pagination } from './components/molecules/Pagination'
-import { Carousel } from './components/organisms/Carousel'
-import { Footer } from './components/organisms/Footer'
-import { Header } from './components/organisms/Header'
-import { ProductContainer } from './features/products/components/ProductContainer'
-import { getProducts } from './features/products/services/products.service'
-import type { ProductsResponse } from './features/products/types'
-import { getOffers } from './features/offers/services/offers.service'
-import type { Offer } from './features/offers/types'
+import { useEffect, useState } from 'react';
+import { Spinner } from './components/atoms/Spinner';
+import { Pagination } from './components/molecules/Pagination';
+import { Carousel } from './components/organisms/Carousel';
+import { Footer } from './components/organisms/Footer';
+import { Header } from './components/organisms/Header';
+import { ProductContainer } from './features/products/components/ProductContainer';
+import { getProducts } from './features/products/services/products.service';
+import type { ProductsResponse } from './features/products/types';
+import { getOffers } from './features/offers/services/offers.service';
+import type { Offer } from './features/offers/types';
 
-const pageSize = 10
+const pageSize = 10;
 
 function App() {
-  const [page, setPage] = useState(1)
-  const [response, setResponse] = useState<ProductsResponse | null>(null)
-  const [isLoading, setIsLoading] = useState(true)
-  const [hasError, setHasError] = useState(false)
-  const [offers, setOffers] = useState<Offer[] | null>(null)
-  const [offersError, setOffersError] = useState(false)
+  const [page, setPage] = useState(1);
+  const [response, setResponse] = useState<ProductsResponse | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
+  const [hasError, setHasError] = useState(false);
+  const [offers, setOffers] = useState<Offer[] | null>(null);
+  const [offersError, setOffersError] = useState(false);
 
   useEffect(() => {
-    let ignoreResult = false
+    let ignoreResult = false;
 
     async function loadProducts() {
       try {
-        const data = await getProducts(page, pageSize)
+        const data = await getProducts(page, pageSize);
 
         if (!ignoreResult) {
-          setResponse(data)
+          setResponse(data);
         }
-      } catch {
+      } catch (error) {
+        console.log('internal server error' + error);
         if (!ignoreResult) {
-          setHasError(true)
+          setHasError(true);
         }
       } finally {
         if (!ignoreResult) {
-          setIsLoading(false)
+          setIsLoading(false);
         }
       }
     }
 
-    void loadProducts()
+    void loadProducts();
     return () => {
-      ignoreResult = true
+      ignoreResult = true;
     }
   }, [page])
 
   useEffect(() => {
-    let ignoreResult = false
+    let ignoreResult = false;
 
     async function loadOffers() {
       try {
-        const data = await getOffers()
+        const data = await getOffers();
 
         if (!ignoreResult) {
-          setOffers(data)
+          setOffers(data);
         }
-      } catch {
+      } catch (error) {
+        console.log('internal server error' + error);
         if (!ignoreResult) {
-          setOffersError(true)
+          setOffersError(true);
         }
       }
     }
 
-    void loadOffers()
+    void loadOffers();
     return () => {
-      ignoreResult = true
+      ignoreResult = true;
     }
   }, [])
 
   function changePage(nextPage: number) {
-    setIsLoading(true)
-    setHasError(false)
-    setPage(nextPage)
+    setIsLoading(true);
+    setHasError(false);
+    setPage(nextPage);
   }
 
-  const totalPages = response ? Math.ceil(response.count / response.limit) : 0
+  const totalPages = response ? Math.ceil(response.count / response.limit) : 0;
   const slides = response?.data.flatMap(({ id, name, imageUrl }) => (
     imageUrl?.trim() ? [{ id, title: name, imageUrl }] : []
-  )) ?? []
+  )) ?? [];
 
   return (
     <div className="flex min-h-screen flex-col bg-stone-50 text-slate-900">
@@ -138,4 +140,4 @@ function App() {
   )
 }
 
-export default App
+export default App;

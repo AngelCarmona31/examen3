@@ -15,10 +15,11 @@ export class OfferController {
         order: [["id", "ASC"]],
       })
 
-      return res.status(200).json(offers)
-    } catch (er) {
-      console.log ("internal server error" + er)
-      return res.status(500).json({ message: "internal server error" })
+      res.status(200).json(offers)
+    } catch (error) {
+      console.log('internal server error' + error);
+      console.log("internal server error" + error)
+      res.status(500).json({ message: "internal server error" })
     }
   }
 
@@ -28,7 +29,7 @@ export class OfferController {
       const normalizedName = typeof name === "string" ? name.trim() : ""
       const nameLength = Array.from(normalizedName).length
 
-      if (//varidaciones de los datos
+      if (
         nameLength < 1
         || nameLength > 255
         || typeof discountPercentage !== "number"
@@ -51,10 +52,11 @@ export class OfferController {
         isUsed: false,
       })
 
-      return res.status(201).json(offer)
-    } catch (er) {
-      console.log ("internal server error" + er)
-      return res.status(500).json({ message: "internal server error" })
+      res.status(201).json(offer)
+    } catch (error) {
+      console.log('internal server error' + error);
+      console.log("internal server error" + error);
+      res.status(500).json({ message: "internal server error" });
     }
   }
 }
