@@ -7,6 +7,8 @@ import { Header } from './components/organisms/Header'
 import { ProductContainer } from './features/products/components/ProductContainer'
 import { getProducts } from './features/products/services/products.service'
 import type { ProductsResponse } from './features/products/types'
+import { getOffers } from './features/offers/services/offers.service'
+import type { Offer } from './features/offers/types'
 
 const pageSize = 10
 
@@ -15,6 +17,8 @@ function App() {
   const [response, setResponse] = useState<ProductsResponse | null>(null)
   const [isLoading, setIsLoading] = useState(true)
   const [hasError, setHasError] = useState(false)
+  const [offers, setOffers] = useState<Offer[] | null>(null)
+  const [offersError, setOffersError] = useState(false)
 
   useEffect(() => {
     let ignoreResult = false
@@ -42,6 +46,29 @@ function App() {
       ignoreResult = true
     }
   }, [page])
+
+  useEffect(() => {
+    let ignoreResult = false
+
+    async function loadOffers() {
+      try {
+        const data = await getOffers()
+
+        if (!ignoreResult) {
+          setOffers(data)
+        }
+      } catch {
+        if (!ignoreResult) {
+          setOffersError(true)
+        }
+      }
+    }
+
+    void loadOffers()
+    return () => {
+      ignoreResult = true
+    }
+  }, [])
 
   function changePage(nextPage: number) {
     setIsLoading(true)
@@ -81,6 +108,30 @@ function App() {
           isLoading={isLoading}
           onPageChange={changePage}
         />
+
+        <section aria-labelledby="offers-heading" className="mt-12">
+          <h2 id="offers-heading" className="mb-4 text-2xl font-bold tracking-tight">
+            Cupones disponibles
+          </h2>
+          {offersError && (
+            <p role="alert" className="text-red-700">No se pudieron cargar los cupones.</p>
+          )}
+          {!offersError && offers === null && <Spinner label="Cargando cupones…" />}
+          {!offersError && offers?.length === 0 && (
+            <p role="status">No hay cupones disponibles</p>
+          )}
+          {!offersError && offers && offers.length > 0 && (
+            <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {offers.map((offer) => (
+                <li key={offer.id} className="rounded-xl border border-stone-200 bg-white p-5 shadow-sm">
+                  <h3 className="text-lg font-semibold">{offer.name}</h3>
+                  <p className="mt-2">Código: <span className="font-mono font-semibold">{offer.code}</span></p>
+                  <p>Descuento: {offer.discountPercentage}%</p>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
       </main>
       <Footer />
     </div>

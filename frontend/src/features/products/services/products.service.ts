@@ -1,10 +1,18 @@
 import { api } from '../../../conf/Api'
 import type { ProductsResponse } from '../types'
 
-export async function getProducts(page: number, limit: number): Promise<ProductsResponse> {
-  const { data } = await api.get<ProductsResponse>('/products', {
-    params: { page, limit },
-  })
 
-  return data
-}
+
+export const getProducts = async (page: number, limit: number): Promise<ProductsResponse | null> => {
+  try{
+  const data  = await api.get<ProductsResponse>('/products', {params: { page, limit }});
+   if (data.status === 200) {
+      return data.data;
+    }
+    return null;
+  } catch (error) {
+    console.log(error);
+    return null;
+  }
+};
+
